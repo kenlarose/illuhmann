@@ -15,10 +15,16 @@ Niklas Luhmann's Zettelkasten method is great for connecting ideas, but managing
 * **Deterministic Citations:** Bibliographic metadata is resolved cleanly from local library records (Zotero/BibTeX) rather than guessed by an LLM.
 * **Measured & Testable:** Backed by an automated validation harness tracking quote fidelity, topic relevance, and latency.
 
-## Status
+## Architecture
 
-Early scaffolding (`v0.1`):
-- [x] Page-level PDF text extraction (`ingest.py`)
-- [ ] Deterministic Zotero/BibTeX metadata linking
-- [ ] Hybrid retrieval + Critic quote-verification loop
-- [ ] Automated Pytest validation harness
+- **`src/models.py`** — Pydantic `BaseModel` schemas (`Page`, `Chunk`) enforcing runtime data contracts and citation provenance across pipeline stages.
+- **`src/ingest.py`** — Page-level PDF text extraction via PyMuPDF (`pymupdf`), returning validated `Page` objects.
+- **`src/chunker.py`** — Token-aware sliding-window chunking using `tiktoken` (`cl100k_base`) with configurable overlap and preserved page/source metadata.
+- **`tests/`** — Deterministic `pytest` unit and integration suite covering ingestion and chunking invariants.
+
+## Quick Start
+
+```bash
+python -m venv venv
+source venv/bin/activate
+pip install -r requirements.txt
