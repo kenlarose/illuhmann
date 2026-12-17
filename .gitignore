@@ -1,0 +1,8 @@
+.venv/
+__pycache__/
+*.pyc
+.env
+
+# ignore everything except one test paper
+data/*
+!data/attention-is-all-you-need.pdf
