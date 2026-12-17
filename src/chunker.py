@@ -24,12 +24,17 @@ def chunk_pages(
             if not window:
                 continue
 
+            # skip pages with only white space
+            chunk_text = enc.decode(window).strip()
+            if not chunk_text:
+                continue
+
             chunks.append(
                 Chunk(
                     chunk_id=f"{source}_p{page_num}_c{idx}",
                     source=source,
                     page=page_num,
-                    text=enc.decode(window).strip(),
+                    text=chunk_text,
                     token_count=len(window),
                 )
             )
